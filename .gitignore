@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Hardhat artifacts
+cache/
+artifacts/
+typechain-types/
+coverage/
+coverage.json
+
+# Environment (secrets — never commit)
+.env
+.env.local
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Frontend build
+frontend/.next/
+frontend/out/

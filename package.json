@@ -1,0 +1,25 @@
+{
+  "name": "praise-board",
+  "version": "1.0.0",
+  "description": "A decentralized tipping board powered by Ethereum Sepolia",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia"
+  },
+  "keywords": [
+    "ethereum",
+    "solidity",
+    "dapp",
+    "sepolia"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@types/node": "^20.19.43",
+    "hardhat": "^2.29.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
