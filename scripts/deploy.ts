@@ -10,11 +10,20 @@ async function main() {
 
   const address = await praiseBoard.getAddress();
   const deployTx = praiseBoard.deploymentTransaction();
+  
+  // Wait for 1 confirmation to get the block number
+  let blockNumber = deployTx?.blockNumber;
+  if (!blockNumber && deployTx) {
+    const receipt = await deployTx.wait();
+    blockNumber = receipt?.blockNumber;
+  }
 
   console.log(`PraiseBoard deployed to: ${address}`);
   console.log(`Transaction hash: ${deployTx?.hash}`);
+  console.log(`Deployment block: ${blockNumber}`);
   console.log(`\nAdd this to your frontend .env.local:`);
   console.log(`NEXT_PUBLIC_CONTRACT_ADDRESS=${address}`);
+  console.log(`NEXT_PUBLIC_DEPLOYMENT_BLOCK=${blockNumber}`);
 }
 
 main().catch((error) => {
